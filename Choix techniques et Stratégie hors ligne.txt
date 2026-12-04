@@ -1,0 +1,23 @@
+SIRASANTÉ — CHOIX TECHNIQUES ET STRATÉGIE HORS-LIGNE
+
+1. Choix techniques
+Dans le cadre du développement de l’application SiraSanté, notre équipe a retenu les technologies suivantes :
+
+ElementTechnologieUtilisationBackendDjangoGestion de la logique métier et des traitements côté serveurLangage BackendPythonDéveloppement du serveurFrontedFlutterDéveloppement de l’interface utilisateurLangage FrontedDartProgrammation de l’application FlutterBase de donnéesPostgreSQLStockage et gestion des donnéesOutil de modélisation Draw.ioRéalisation des diagrammes UML, MCD et MLDGestion de versionGithubSuivi des modifications et travail collaboratif
+2. Stratégie hors-ligne
+SiraSanté doit pouvoir prendre en compte les difficultés de connexion Internet rencontrées dans les centres de santé.
+Pour cela, nous prévoyons une stratégie hors-ligne reposant sur les éléments suivants :
+
+2.1. Stockage local
+Les données saisies par les agents seront temporairement enregistrées sur l’appareil lorsque la connexion Internet sera indisponible. Elles pourront ainsi être conservées en attendant le retour du réseau.
+
+2.2. Identifiants UUID
+Chaque nouvel enregistrement pourra recevoir un identifiant UUID généré localement afin d’éviter les doublons d’identifiants entre plusieurs appareils.
+
+2.3. File de synchronisation : Les opérations effectuées hors connexion seront placées dans une file d’attente. Dès que la connexion Internet sera rétablie, elles seront transmises au serveur Django pour leur enregistrement dans PostgreSQL.
+
+2.4. Horodatage et gestion des conflits :
+Chaque modification sera associée à une date et une heure. En cas de modifications concurrentes, la règle prévue sera de conserver la dernière modification et de journaliser le conflit.
+
+Conclusion
+Cette stratégie permettra à SiraSanté de mieux fonctionner dans les centres de santé où la connexion Internet peut être instable, tout en assurant la conservation et la synchronisation des données.
